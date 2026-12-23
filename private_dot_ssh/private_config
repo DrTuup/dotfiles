@@ -1,8 +1,4 @@
 # .ssh/config
-Host *
-  IdentityFile ~/.ssh/pve_ed25519
-  User root
-
 Host pve01
   HostName 10.0.20.3
 
@@ -26,3 +22,7 @@ Host pihole
 Host github.com
   AddKeysToAgent yes
   IdentityFile ~/.ssh/github_ed25519
+
+Host *
+  IdentityFile ~/.ssh/pve_ed25519
+  User root
