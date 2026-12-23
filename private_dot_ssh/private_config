@@ -20,9 +20,11 @@ Host pihole
   IdentityFile ~/.ssh/pihole_ed25519
 
 Host github.com
+  User git
   AddKeysToAgent yes
   IdentityFile ~/.ssh/github_ed25519
+  IdentitiesOnly yes
 
-Host *
+Host * !github.com !pihole
   IdentityFile ~/.ssh/pve_ed25519
   User root
