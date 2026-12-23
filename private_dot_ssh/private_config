@@ -1,0 +1,28 @@
+# .ssh/config
+Host *
+  IdentityFile ~/.ssh/pve_ed25519
+  User root
+
+Host pve01
+  HostName 10.0.20.3
+
+Host pve02
+  HostName 10.0.20.4
+
+Host pve03
+  HostName 10.0.20.5
+
+Host plex
+  HostName 10.0.20.6
+
+Host docker
+  HostName 10.0.20.8
+
+Host pihole
+  User rubenclaessens
+  HostName 10.0.20.2
+  IdentityFile ~/.ssh/pihole_ed25519
+
+Host github.com
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/github_ed25519
