@@ -1,0 +1,18 @@
+# dev: nvim in the current directory, with opencode in a 33% pane on the right (Rex)
+dev() {
+  if [[ -z "$REX_BLOCK" ]]; then
+    echo "dev: not inside a Rex session (REX_BLOCK is unset)" >&2
+    return 1
+  fi
+  local project_dir="$PWD"
+  local split opencode_block session_id
+  split=$(rex split -b "$REX_BLOCK" --split=right --ratio 33 --label opencode \
+    -c "$project_dir" --focus=false --json -- opencode) || return
+  opencode_block=$(printf '%s' "$split" | jq -er '.block_ids[0]') || return
+  # Splits don't always honor --ratio, so set the border explicitly: nvim 67%, opencode 33%.
+  session_id=$(rex whoami --json | jq -er '.session_id') || return
+  rex api call -s "$REX_BLOCK" session.resize_pane \
+    "$(jq -nc --arg s "$session_id" --arg b "$REX_BLOCK" --arg o "$opencode_block" \
+      '{session_id:$s, direction:"horizontal", before_block_id:$b, after_block_id:$o, ratio:0.67}')" >/dev/null || return
+  nvim .
+}
